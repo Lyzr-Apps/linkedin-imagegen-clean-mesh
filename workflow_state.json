@@ -1,0 +1,57 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input",
+        "type": "Input",
+        "label": "User Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "linkedin_post_agent",
+        "type": "Agent",
+        "label": "LinkedIn Post Agent",
+        "nodeCategory": "agent",
+        "agent_id": "698c4c5cdbf02001f7af652b"
+      },
+      {
+        "id": "output",
+        "type": "Output",
+        "label": "Generated Post & Image",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input",
+        "target": "linkedin_post_agent"
+      },
+      {
+        "source": "linkedin_post_agent",
+        "target": "output"
+      }
+    ]
+  },
+  "agents": {
+    "linkedin_post_agent": {
+      "agent_id": "698c4c5cdbf02001f7af652b",
+      "name": "LinkedIn Post Agent",
+      "type": "single",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "capabilities": {
+        "image_output": true,
+        "file_output": false,
+        "voice": false
+      },
+      "image_output_config": {
+        "model": "gemini/gemini-3-pro-image-preview",
+        "credential_id": "lyzr_google"
+      }
+    }
+  },
+  "created_at": "2026-02-11T00:00:00Z",
+  "version": "1.0"
+}
